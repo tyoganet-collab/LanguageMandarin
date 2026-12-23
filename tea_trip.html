@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>China Tea Trip · Mandarin Flashcards & Study Plan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            chinese: ['"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            sage: {
+              50: '#f4f7f4',
+              100: '#e3ebe3',
+              200: '#c5d7c6',
+              300: '#9cb99e',
+              400: '#729775',
+              500: '#537a56',
+              600: '#406043',
+              700: '#344d37',
+              800: '#2c3e2e',
+              900: '#253327',
+            },
+            parchment: {
+              50: '#fcfbf9',
+              100: '#f7f4ee',
+              200: '#eee7d9',
+              300: '#dfd3bc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 3D Card Flip Mechanics */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Hide scrollbar for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-parchment-100 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-sage-200 dark:border-slate-700 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Tea Leaf SVG Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.97 0-9-4.03-9-9 0-4.97 4.03-9 9-9 1.66 0 3.21.45 4.54 1.24M12 21c4.97 0 9-4.03 9-9 0-1.66-.45-3.21-1.24-4.54M12 21V9m0 0c0-3.31 2.69-6 6-6 0 3.31-2.69 6-6 6zm0 4c0-2.76-2.24-5-5-5 0 2.76 2.24 5 5 5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight text-sage-900 dark:text-sage-100">China Tea Trip Mandarin</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Claude & Rachelle · 30 Essential Phrases</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode"
+          class="p-2.5 rounded-xl bg-parchment-200 dark:bg-slate-700 text-slate-700 dark:text-amber-300 hover:bg-sage-200 dark:hover:bg-slate-600 transition-colors">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Reset Progress Button -->
+        <button onclick="openResetModal()"
+          class="text-xs font-medium px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/40 dark:hover:text-red-400 transition-colors">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Mastery Progress Bar -->
+    <div class="max-w-4xl mx-auto px-4 pb-3">
+      <div class="flex items-center justify-between text-xs font-medium mb-1">
+        <span class="text-sage-700 dark:text-sage-300">Overall Mastery</span>
+        <span id="masteryStats" class="text-slate-600 dark:text-slate-300">0 / 30 Mastered (0%)</span>
+      </div>
+      <div class="w-full h-2.5 bg-sage-100 dark:bg-slate-700 rounded-full overflow-hidden">
+        <div id="masteryBar" class="h-full bg-sage-600 dark:bg-sage-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-4xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar">
+      <button data-tab="flashcards" onclick="switchTab('flashcards')"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap border-sage-600 text-sage-700 dark:border-sage-400 dark:text-sage-300">
+        Flashcards
+      </button>
+      <button data-tab="planner" onclick="switchTab('planner')"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+        6-Week Plan
+      </button>
+      <button data-tab="phrasebook" onclick="switchTab('phrasebook')"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+        Phrasebook
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+      Notification
+    </div>
+
+    <!-- ==================== TAB 1: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="space-y-5">
+      <!-- Filter & Controls Row -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Category Pills -->
+        <div id="categoryPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Mode & Shuffle Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modeToggleBtn" onclick="toggleCardMode()"
+            class="text-xs font-medium px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-sage-50 dark:hover:bg-slate-700 transition-colors">
+            Mode: English First
+          </button>
+          <button onclick="shuffleDeck()"
+            class="text-xs font-medium px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-sage-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+            </svg>
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcard Counter -->
+      <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+        <span id="cardCounter">Card 1 of 30</span>
+        <span id="cardStatusBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Still Learning</span>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective-1000 w-full">
+        <div id="flashcard" onclick="flipCard()" class="transform-style-3d relative w-full min-h-[300px] sm:min-h-[320px] cursor-pointer select-none">
+          
+          <!-- Front Face -->
+          <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-800 rounded-3xl shadow-md border border-sage-200 dark:border-slate-700 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="frontCategory" class="text-xs font-semibold px-3 py-1 rounded-full bg-sage-100 text-sage-800 dark:bg-sage-900/60 dark:text-sage-200">
+                Intro
+              </span>
+              <span class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                Tap to flip
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center justify-center text-center my-4">
+              <div id="frontPrimary" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">
+                Hello, how are you?
+              </div>
+              <div id="frontSecondary" class="mt-3 text-base sm:text-lg font-medium text-sage-600 dark:text-sage-400"></div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2" onclick="event.stopPropagation()">
+              <button id="frontAudioNormal" onclick="speakCurrent(1.0)"
+                class="hidden items-center gap-1.5 px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium transition-colors shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                </svg>
+                Listen
+              </button>
+              <button id="frontAudioSlow" onclick="speakCurrent(0.75)"
+                class="hidden items-center gap-1.5 px-4 py-2 rounded-xl bg-parchment-200 dark:bg-slate-700 hover:bg-sage-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-sm font-medium transition-colors">
+                0.75x Slow
+              </button>
+            </div>
+          </div>
+
+          <!-- Back Face -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-sage-50 dark:bg-slate-800 rounded-3xl shadow-md border-2 border-sage-400 dark:border-sage-600 p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="backCategory" class="text-xs font-semibold px-3 py-1 rounded-full bg-sage-200 text-sage-900 dark:bg-sage-900 dark:text-sage-200">
+                Intro
+              </span>
+              <span class="text-xs text-sage-700 dark:text-sage-300 font-medium">Answer</span>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center justify-center text-center my-3 space-y-2.5">
+              <div id="backPrimary" class="text-3xl sm:text-4xl font-bold font-chinese text-slate-900 dark:text-white tracking-wide">
+                你好，你好吗？
+              </div>
+              <div id="backSecondary" class="text-lg sm:text-xl font-semibold text-sage-700 dark:text-sage-300">
+                Nǐ hǎo, nǐ hǎo ma?
+              </div>
+              <div id="backTertiary" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 pt-1">
+                Hello, how are you?
+              </div>
+            </div>
+
+            <!-- TTS Audio Playback Buttons -->
+            <div class="flex items-center justify-center gap-3 pt-2" onclick="event.stopPropagation()">
+              <button onclick="speakCurrent(1.0)"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition-colors shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                </svg>
+                Play Audio (1.0x)
+              </button>
+              <button onclick="speakCurrent(0.75)"
+                class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-700 border border-sage-300 dark:border-slate-600 hover:bg-sage-100 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                0.75x Slow
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Navigation & Mastery Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="prevCard()"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-sage-50 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-1">
+            ← Prev
+          </button>
+          <button onclick="nextCard()"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-sage-50 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-1">
+            Next →
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="markCard('learning')"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-900/40 dark:hover:bg-amber-900/60 dark:text-amber-200 font-semibold text-sm transition-colors">
+            Still Learning
+          </button>
+          <button onclick="markCard('mastered')"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm">
+            ✓ Got It!
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-400 dark:text-slate-500">
+        Tip: Use <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">→</kbd> arrows to navigate and <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Space</kbd> to flip.
+      </p>
+    </section>
+
+    <!-- ==================== TAB 2: 6-WEEK STUDY PLAN ==================== -->
+    <section id="tab-planner" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-sage-200 dark:border-slate-700 shadow-sm">
+        <h2 class="text-lg font-bold text-sage-900 dark:text-sage-100">Your 6-Week China Tea Trip Study Plan</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Just 10 minutes a day. Learn 4–6 phrases per week with bite-sized practice milestones so you feel completely natural chatting with tea farmers and tasting teas alongside Rachelle.
+        </p>
+      </div>
+
+      <div id="plannerContainer" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHRASEBOOK ==================== -->
+    <section id="tab-phrasebook" class="hidden space-y-5">
+      <!-- Quick-View Vegan Dining Card Callout -->
+      <div class="bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-400 dark:border-emerald-700 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-100 mb-2">
+              Restaurant Quick-Show Card
+            </span>
+            <p class="font-chinese text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">
+              我们吃纯素，不吃肉、鱼和奶制品。
+            </p>
+            <p class="text-sm sm:text-base font-medium text-emerald-800 dark:text-emerald-300 mt-1">
+              wǒ men chī chún sù, bù chī ròu, yú hé nǎi zhì pǐn.
+            </p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              "We are vegan; we don't eat meat, fish, or dairy."
+            </p>
+          </div>
+          <div class="flex sm:flex-col gap-2 shrink-0">
+            <button onclick="speakText('我们吃纯素，不吃肉、鱼和奶制品。', 1.0)"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors shadow-sm">
+              Play 1.0x
+            </button>
+            <button onclick="speakText('我们吃纯素，不吃肉、鱼和奶制品。', 0.75)"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-sm font-semibold transition-colors">
+              0.75x Slow
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input id="phraseSearch" type="text" oninput="renderPhrasebook()"
+            placeholder="Search English, Pinyin, or Chinese..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+        </div>
+        <select id="phraseCategoryFilter" onchange="renderPhrasebook()"
+          class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-sage-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <option value="All">All Categories (30)</option>
+          <option value="Intro">Intro</option>
+          <option value="Tea Farms">Tea Farms</option>
+          <option value="Aroma">Aroma</option>
+          <option value="Taste & Texture">Taste & Texture</option>
+          <option value="Brewing & Diet">Brewing & Diet</option>
+        </select>
+      </div>
+
+      <!-- Phrasebook List -->
+      <div id="phrasebookList" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm used) -->
+  <div id="resetModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+        This will clear all your mastered flashcards and 6-week study plan checkboxes saved on this device.
+      </p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATASET: ALL 30 MANDARIN PHRASES ====================
+    const PHRASES = [
+      // Personal Intro Phrases (9)
+      { id: 1, category: 'Intro', en: 'Hello, how are you?', ch: 'Nǐ hǎo, nǐ hǎo ma?', hanzi: '你好，你好吗？' },
+      { id: 2, category: 'Intro', en: 'Thank you!', ch: 'Xiè xie!', hanzi: '谢谢！' },
+      { id: 3, category: 'Intro', en: 'I am retired.', ch: 'wǒ tuì xiū le.', hanzi: '我退休了。' },
+      { id: 4, category: 'Intro', en: 'I have a wife and three kids.', ch: 'wǒ yǒu yí ge qī zǐ hé sān ge hái zǐ.', hanzi: '我有一个妻子和三个孩子。' },
+      { id: 5, category: 'Intro', en: 'I have five grandchildren.', ch: 'wǒ yǒu wǔ ge sūn zǐ sūn nǚ.', hanzi: '我有五个孙子孙女。' },
+      { id: 6, category: 'Intro', en: 'I love playing chess.', ch: 'wǒ xǐ huān xià qí.', hanzi: '我喜欢下棋。' },
+      { id: 7, category: 'Intro', en: 'I love studying languages.', ch: 'wǒ xǐ huān xué xí yǔ yán.', hanzi: '我喜欢学习语言。' },
+      { id: 8, category: 'Intro', en: 'I know French and Spanish.', ch: 'wǒ huì shuō fǎ yǔ hé xī bān yá yǔ.', hanzi: '我会说法语和西班牙语。' },
+      { id: 9, category: 'Intro', en: 'I am working on Mandarin and Italian.', ch: 'wǒ zhèng zài xué xí pǔ tōng huà hé yì dà lì yǔ.', hanzi: '我正在学习普通话和意大利语。' },
+
+      // Tea Farm & Tasting Phrases (21)
+      { id: 10, category: 'Tea Farms', en: 'My wife Rachelle is a tea expert and runs a tea business.', ch: 'wǒ qī zǐ Rachelle shì chá yè zhuān jiā, tā yǒu zì jǐ de chá yè diàn.', hanzi: '我妻子Rachelle是茶叶专家，她有自己的茶叶店。' },
+      { id: 11, category: 'Tea Farms', en: 'We came to China to visit tea farms.', ch: 'wǒ men lái zhōng guó cān guān chá yuán.', hanzi: '我们来中国参观茶园。' },
+      { id: 12, category: 'Tea Farms', en: 'We are looking for high-quality loose-leaf tea.', ch: 'wǒ men zài xún zhǎo gāo pǐn zhì de sàn chá.', hanzi: '我们在寻找高品质的散茶。' },
+      { id: 13, category: 'Tea Farms', en: 'Can we see how you process the tea leaves?', ch: 'wǒ men kě yǐ kàn kàn nǐ men shì zěn me zhì chá de ma?', hanzi: '我们可以看看你们是怎么制茶的吗？' },
+      { id: 14, category: 'Tea Farms', en: 'How high is this tea garden?', ch: 'zhè ge chá yuán de hǎi bá yǒu duō gāo?', hanzi: '这个茶园的海拔有多高？' },
+      { id: 15, category: 'Tea Farms', en: 'When was this tea harvested?', ch: 'zhè kuǎn chá shì shén me shí hou cǎi zhāi de?', hanzi: '这款茶是什么时候采摘的？' },
+
+      { id: 16, category: 'Aroma', en: 'This tea has a wonderful aroma!', ch: 'zhè kuǎn chá de xiāng qì zhēn hǎo!', hanzi: '这款茶的香气真好！' },
+      { id: 17, category: 'Aroma', en: 'It smells very floral and fresh.', ch: 'wén qǐ lái yǒu hěn qīng xīn de huā xiāng.', hanzi: '闻起来有很清新的花香。' },
+      { id: 18, category: 'Aroma', en: 'I smell roasted and nutty notes.', ch: 'wǒ wén dào le hōng bèi hé jiān guǒ de xiāng qì.', hanzi: '我闻到了烘焙和坚果的香气。' },
+      { id: 19, category: 'Aroma', en: 'The tea liquor is very clear and bright.', ch: 'chá tāng hěn qīng chè míng liàng.', hanzi: '茶汤很清澈明亮。' },
+
+      { id: 20, category: 'Taste & Texture', en: 'The taste is very smooth and mellow.', ch: 'kǒu gǎn hěn shùn huá chún hòu.', hanzi: '口感很顺滑醇厚。' },
+      { id: 21, category: 'Taste & Texture', en: 'It is not bitter at all.', ch: 'yì diǎn yě bù kǔ.', hanzi: '一点也不苦。' },
+      { id: 22, category: 'Taste & Texture', en: 'It has a lovely sweet aftertaste (huigan).', ch: 'huí gān hěn tián, hěn shū fu.', hanzi: '回甘很甜，很舒服。' },
+      { id: 23, category: 'Taste & Texture', en: 'This tea is very refreshing and sweet.', ch: 'zhè kuǎn chá hěn qīng tián shuǎng kǒu.', hanzi: '这款茶很清甜爽口。' },
+      { id: 24, category: 'Taste & Texture', en: 'It has a rich, full-bodied flavor.', ch: 'chá wèi hěn nóng yù bǎo mǎn.', hanzi: '茶味很浓郁饱满。' },
+      { id: 25, category: 'Taste & Texture', en: 'The texture feels silky in my mouth.', ch: 'chá tāng rù kǒu hěn xì nì sī huá.', hanzi: '茶汤入口很细腻丝滑。' },
+      { id: 26, category: 'Taste & Texture', en: 'This tea can handle many infusions.', ch: 'zhè kuǎn chá hěn nài pào.', hanzi: '这款茶很耐泡。' },
+
+      { id: 27, category: 'Brewing & Diet', en: 'What water temperature do you recommend?', ch: 'nǐ jiàn yì yòng duō shǎo dù de shuǐ chōng pào?', hanzi: '你建议用多少度的水冲泡？' },
+      { id: 28, category: 'Brewing & Diet', en: 'How many seconds should I steep it?', ch: 'xū yào jìn pào duō shǎo miǎo?', hanzi: '需要浸泡多少秒？' },
+      { id: 29, category: 'Brewing & Diet', en: 'Do you ship internationally to Canada?', ch: 'nǐ men kě yǐ guó jì yóu jì dào jiā ná dà ma?', hanzi: '你们可以国际邮寄到加拿大吗？' },
+      { id: 30, category: 'Brewing & Diet', en: "We are vegan; we don't eat meat, fish, or dairy.", ch: 'wǒ men chī chún sù, bù chī ròu, yú hé nǎi zhì pǐn.', hanzi: '我们吃纯素，不吃肉、鱼和奶制品。' }
+    ];
+
+    const CATEGORIES = ['All', 'Intro', 'Tea Farms', 'Aroma', 'Taste & Texture', 'Brewing & Diet'];
+
+    // ==================== 6-WEEK STUDY PLAN DATA ====================
+    const STUDY_PLAN = [
+      {
+        week: 1,
+        title: 'Week 1: Warm Introductions',
+        range: 'Phrases 1–6',
+        ids: [1, 2, 3, 4, 5, 6],
+        tasks: [
+          'Day 1–2: Listen & repeat Phrases 1–3 at 0.75x speed',
+          'Day 3–4: Practice family & chess phrases (4–6) aloud',
+          'Day 5: Flip cards English-First & mark confident ones',
+          'Day 6–7: Try introducing yourself to Rachelle in Mandarin'
+        ]
+      },
+      {
+        week: 2,
+        title: "Week 2: Languages & Rachelle's Tea Expertise",
+        range: 'Phrases 7–11',
+        ids: [7, 8, 9, 10, 11],
+        tasks: [
+          'Day 1–2: Master language phrases (7–9)',
+          'Day 3–4: Practice introducing Rachelle as a tea expert (10–11)',
+          'Day 5: Switch flashcards to Mandarin-First mode',
+          'Day 6–7: Review Weeks 1–2 together (11 phrases)'
+        ]
+      },
+      {
+        week: 3,
+        title: 'Week 3: Exploring the Tea Farms',
+        range: 'Phrases 12–16',
+        ids: [12, 13, 14, 15, 16],
+        tasks: [
+          'Day 1–2: Learn farm inquiry phrases (12–14)',
+          'Day 3–4: Practice harvest & aroma opener (15–16)',
+          'Day 5: Quiz yourself using the Tea Farms filter',
+          'Day 6–7: Say Phrases 10–16 smoothly at 1.0x speed'
+        ]
+      },
+      {
+        week: 4,
+        title: 'Week 4: Aroma & Visuals',
+        range: 'Phrases 17–20',
+        ids: [17, 18, 19, 20],
+        tasks: [
+          'Day 1–2: Practice floral vs. roasted notes (17–18)',
+          'Day 3–4: Practice liquor clarity & smooth taste (19–20)',
+          'Day 5: Brew a cup at home and describe it aloud in Mandarin',
+          'Day 6–7: Clear all "Still Learning" cards from Weeks 1–4'
+        ]
+      },
+      {
+        week: 5,
+        title: 'Week 5: Expressing Taste, Mouthfeel & Aftertaste',
+        range: 'Phrases 21–26',
+        ids: [21, 22, 23, 24, 25, 26],
+        tasks: [
+          'Day 1–2: Focus on sweetness & huigan aftertaste (21–23)',
+          'Day 3–4: Practice rich body, silky texture & infusions (24–26)',
+          'Day 5: Do a full Taste & Texture flashcard sprint',
+          'Day 6–7: Describe two different teas back-to-back with Rachelle'
+        ]
+      },
+      {
+        week: 6,
+        title: 'Week 6: Brewing, Shipping & Vegan Dining + Full Review',
+        range: 'Phrases 27–30',
+        ids: [27, 28, 29, 30],
+        tasks: [
+          'Day 1–2: Practice water temp, steep time & shipping (27–29)',
+          'Day 3: Master the Vegan Dining phrase (30) & bookmark Quick Card',
+          'Day 4–5: Shuffle all 30 cards — aim for 85%+ Got It!',
+          'Day 6–7: Final dress rehearsal before flying to China ✈️🍵'
+        ]
+      }
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
+    const STORAGE_KEY = 'china_tea_mandarin_state_v1';
+
+    let state = {
+      masteredIds: [],
+      completedTasks: {},
+      theme: 'light'
+    };
+
+    let activeCategory = 'All';
+    let deck = [...PHRASES];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let cardMode = 'en-first'; // 'en-first' or 'zh-first'
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          state.completedTasks = parsed.completedTasks || {};
+          state.theme = parsed.theme || 'light';
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+      updateMasteryUI();
+    }
+
+    // ==================== THEME ====================
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    // ==================== TOAST ====================
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2000);
+    }
+
+    // ==================== TEXT-TO-SPEECH (zh-CN) ====================
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio playback is not supported in this browser.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = rate;
+
+        // Prefer a zh-CN voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang === 'zh-CN' || v.lang.startsWith('zh-'));
+        if (zhVoice) utterance.voice = zhVoice;
+
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        showToast('Could not play audio.');
+      }
+    }
+
+    function speakCurrent(rate = 1.0) {
+      const card = deck[currentIndex];
+      if (card) speakText(card.hanzi, rate);
+    }
+
+    // ==================== NAVIGATION TABS ====================
+    function switchTab(tabName) {
+      ['flashcards', 'planner', 'phrasebook'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.classList.add('border-sage-600', 'text-sage-700', 'dark:border-sage-400', 'dark:text-sage-300');
+          btn.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        } else {
+          btn.classList.remove('border-sage-600', 'text-sage-700', 'dark:border-sage-400', 'dark:text-sage-300');
+          btn.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      if (tabName === 'planner') renderPlanner();
+      if (tabName === 'phrasebook') renderPhrasebook();
+    }
+
+    // ==================== MASTERY PROGRESS ====================
+    function updateMasteryUI() {
+      const total = PHRASES.length;
+      const mastered = state.masteredIds.length;
+      const pct = Math.round((mastered / total) * 100);
+      document.getElementById('masteryStats').textContent = `${mastered} / ${total} Mastered (${pct}%)`;
+      document.getElementById('masteryBar').style.width = `${pct}%`;
+    }
+
+    // ==================== FLASHCARDS ====================
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        const count = cat === 'All' ? PHRASES.length : PHRASES.filter(p => p.category === cat).length;
+        return `
+          <button onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border
+            ${active
+              ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-sage-200 dark:border-slate-700 hover:bg-sage-50 dark:hover:bg-slate-700'}">
+            ${cat} (${count})
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      deck = cat === 'All' ? [...PHRASES] : PHRASES.filter(p => p.category === cat);
+      currentIndex = 0;
+      isFlipped = false;
+      renderCategoryPills();
+      renderCard();
+    }
+
+    function toggleCardMode() {
+      cardMode = cardMode === 'en-first' ? 'zh-first' : 'en-first';
+      document.getElementById('modeToggleBtn').textContent =
+        cardMode === 'en-first' ? 'Mode: English First' : 'Mode: Mandarin First';
+      isFlipped = false;
+      renderCard();
+    }
+
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+      showToast('Deck shuffled!');
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('flashcard').classList.toggle('rotate-y-180', isFlipped);
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('flashcard');
+      cardEl.classList.toggle('rotate-y-180', isFlipped);
+
+      const card = deck[currentIndex];
+      if (!card) return;
+
+      const isMastered = state.masteredIds.includes(card.id);
+      document.getElementById('cardCounter').textContent = `Card ${currentIndex + 1} of ${deck.length}`;
+
+      const badge = document.getElementById('cardStatusBadge');
+      if (isMastered) {
+        badge.textContent = '✓ Got It';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
+      } else {
+        badge.textContent = 'Still Learning';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+      }
+
+      document.getElementById('frontCategory').textContent = card.category;
+      document.getElementById('backCategory').textContent = card.category;
+
+      const frontNormal = document.getElementById('frontAudioNormal');
+      const frontSlow = document.getElementById('frontAudioSlow');
+
+      if (cardMode === 'en-first') {
+        document.getElementById('frontPrimary').textContent = card.en;
+        document.getElementById('frontPrimary').className = 'text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug';
+        document.getElementById('frontSecondary').textContent = '';
+        frontNormal.classList.add('hidden');
+        frontNormal.classList.remove('flex');
+        frontSlow.classList.add('hidden');
+        frontSlow.classList.remove('flex');
+
+        document.getElementById('backPrimary').textContent = card.hanzi;
+        document.getElementById('backPrimary').className = 'text-3xl sm:text-4xl font-bold font-chinese text-slate-900 dark:text-white tracking-wide';
+        document.getElementById('backSecondary').textContent = card.ch;
+        document.getElementById('backTertiary').textContent = card.en;
+      } else {
+        document.getElementById('frontPrimary').textContent = card.hanzi;
+        document.getElementById('frontPrimary').className = 'text-3xl sm:text-4xl font-bold font-chinese text-slate-900 dark:text-white leading-snug';
+        document.getElementById('frontSecondary').textContent = card.ch;
+        frontNormal.classList.remove('hidden');
+        frontNormal.classList.add('flex');
+        frontSlow.classList.remove('hidden');
+        frontSlow.classList.add('flex');
+
+        document.getElementById('backPrimary').textContent = card.en;
+        document.getElementById('backPrimary').className = 'text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white';
+        document.getElementById('backSecondary').textContent = card.ch;
+        document.getElementById('backTertiary').textContent = card.hanzi;
+      }
+    }
+
+    function prevCard() {
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % deck.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function markCard(status) {
+      const card = deck[currentIndex];
+      if (!card) return;
+      const idx = state.masteredIds.indexOf(card.id);
+      if (status === 'mastered') {
+        if (idx === -1) state.masteredIds.push(card.id);
+        showToast('Marked as Got It! 🎉');
+      } else {
+        if (idx !== -1) state.masteredIds.splice(idx, 1);
+        showToast('Kept in Still Learning');
+      }
+      saveState();
+      if (currentIndex < deck.length - 1) {
+        currentIndex++;
+        isFlipped = false;
+      }
+      renderCard();
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-flashcards').classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') nextCard();
+      else if (e.key === 'ArrowLeft') prevCard();
+      else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // ==================== 6-WEEK STUDY PLAN ====================
+    function toggleTask(taskKey) {
+      state.completedTasks[taskKey] = !state.completedTasks[taskKey];
+      saveState();
+      renderPlanner();
+    }
+
+    function renderPlanner() {
+      const container = document.getElementById('plannerContainer');
+      container.innerHTML = STUDY_PLAN.map(w => {
+        const masteredInWeek = w.ids.filter(id => state.masteredIds.includes(id)).length;
+        const doneTasks = w.tasks.filter((_, i) => state.completedTasks[`w${w.week}_t${i}`]).length;
+        const allDone = doneTasks === w.tasks.length;
+
+        return `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border ${allDone ? 'border-emerald-400 dark:border-emerald-700' : 'border-sage-200 dark:border-slate-700'} p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">${w.title}</h3>
+                <p class="text-xs font-medium text-sage-700 dark:text-sage-300">${w.range} · ${masteredInWeek}/${w.ids.length} phrases mastered</p>
+              </div>
+              <span class="self-start sm:self-center text-xs font-semibold px-3 py-1 rounded-full ${allDone ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-parchment-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300'}">
+                ${doneTasks}/${w.tasks.length} tasks done
+              </span>
+            </div>
+            <div class="space-y-2.5">
+              ${w.tasks.map((task, idx) => {
+                const key = `w${w.week}_t${idx}`;
+                const checked = !!state.completedTasks[key];
+                return `
+                  <label class="flex items-start gap-3 cursor-pointer p-2 rounded-xl hover:bg-parchment-100 dark:hover:bg-slate-700/50 transition-colors">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${key}')"
+                      class="mt-0.5 w-4 h-4 rounded accent-sage-600 cursor-pointer shrink-0">
+                    <span class="text-sm ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200'}">
+                      ${task}
+                    </span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== PHRASEBOOK ====================
+    function renderPhrasebook() {
+      const query = document.getElementById('phraseSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('phraseCategoryFilter').value;
+
+      const filtered = PHRASES.filter(p => {
+        const matchCat = cat === 'All' || p.category === cat;
+        const matchQuery = !query ||
+          p.en.toLowerCase().includes(query) ||
+          p.ch.toLowerCase().includes(query) ||
+          p.hanzi.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const list = document.getElementById('phrasebookList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 text-sm text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 rounded-2xl border border-sage-200 dark:border-slate-700">No phrases match your search.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const isMastered = state.masteredIds.includes(p.id);
+        return `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-sage-200 dark:border-slate-700 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 dark:bg-sage-900/60 dark:text-sage-200">${p.category}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isMastered ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'}">
+                  ${isMastered ? '✓ Got It' : 'Still Learning'}
+                </span>
+              </div>
+              <p class="text-base font-bold text-slate-900 dark:text-white">${p.en}</p>
+              <p class="font-chinese text-lg font-medium text-slate-800 dark:text-slate-100">${p.hanzi}</p>
+              <p class="text-sm font-medium text-sage-700 dark:text-sage-300">${p.ch}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="speakText('${p.hanzi.replace(/'/g, "\\'")}', 1.0)"
+                class="px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition-colors">
+                1.0x
+              </button>
+              <button onclick="speakText('${p.hanzi.replace(/'/g, "\\'")}', 0.75)"
+                class="px-3.5 py-2 rounded-xl bg-parchment-200 dark:bg-slate-700 hover:bg-sage-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-semibold transition-colors">
+                0.75x
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== RESET MODAL ====================
+    function openResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('resetModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      state.masteredIds = [];
+      state.completedTasks = {};
+      saveState();
+      renderCard();
+      renderPlanner();
+      renderPhrasebook();
+      closeResetModal();
+      showToast('All progress has been reset.');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateMasteryUI();
+      renderCategoryPills();
+      renderCard();
+      renderPlanner();
+      renderPhrasebook();
+      // Preload speech synthesis voices on supported browsers
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>

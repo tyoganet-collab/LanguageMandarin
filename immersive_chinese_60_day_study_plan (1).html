@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immersive Chinese • 60-Day Study Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            zh: ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* 3D Flip Card Styling */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .card-inner {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
+
+  <!-- Header & Top Controls -->
+  <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-zh font-bold text-lg shadow-sm shrink-0">
+          汉
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">Immersive Chinese</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">60-Day Study Plan • Lessons 1–28</p>
+        </div>
+      </div>
+
+      <!-- Global Settings & Dark Mode -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="globalScriptToggle" onclick="toggleScript()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5" title="Switch between Simplified and Traditional Chinese">
+          <span class="font-zh text-sm" id="scriptToggleLabel">简</span>
+          <span class="hidden sm:inline" id="scriptToggleText">Simplified</span>
+        </button>
+        <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Toggle Dark Mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <nav class="flex space-x-1 overflow-x-auto no-scrollbar pb-0" aria-label="Tabs">
+        <button onclick="switchTab('plan')" data-tab="plan" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 transition-colors border-indigo-600 text-indigo-600 dark:text-indigo-400">
+          60-Day Plan
+        </button>
+        <button onclick="switchTab('flashcards')" data-tab="flashcards" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 transition-colors border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+          Flashcards
+        </button>
+        <button onclick="switchTab('reading')" data-tab="reading" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 transition-colors border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+          Reading Practice
+        </button>
+        <button onclick="switchTab('vocab')" data-tab="vocab" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 transition-colors border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+          Vocabulary Browser
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Progress Dashboard -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Days Completed</p>
+          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1"><span id="statDays">0</span><span class="text-sm font-normal text-slate-400"> / 60</span></p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Words Mastered</p>
+          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1"><span id="statMastered">0</span><span class="text-sm font-normal text-slate-400"> / <span id="statTotalWords">0</span></span></p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Current Streak</p>
+          <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1"><span id="statStreak">0</span> <span class="text-sm font-normal text-slate-400">days</span></p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overall Progress Bar -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex items-center justify-between text-xs font-medium mb-2">
+        <span class="text-slate-600 dark:text-slate-300">60-Day Plan Progress</span>
+        <span id="progressPercent" class="text-indigo-600 dark:text-indigo-400 font-semibold">0%</span>
+      </div>
+      <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+        <div id="progressBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- TAB 1: 60-Day Plan -->
+    <section id="view-plan" class="tab-view space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">60-Day Study Schedule</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Days 1–28 introduce core lessons; Days 29–60 build fluency via spaced repetition reviews & mixed reading.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span> New Lesson
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-medium">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Review / SRS
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Completed
+          </span>
+        </div>
+      </div>
+
+      <div id="planGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: Flashcards -->
+    <section id="view-flashcards" class="tab-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-sm font-medium text-slate-600 dark:text-slate-300" for="deckSelect">Deck:</label>
+          <select id="deckSelect" onchange="changeDeck(this.value)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <!-- Populated by JS -->
+          </select>
+          <span id="cardCounter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">1 / 1</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none">
+            <input type="checkbox" id="fcPinyinToggle" checked onchange="renderFlashcard()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600">
+            <span class="text-slate-600 dark:text-slate-300">Show Pinyin</span>
+          </label>
+          <button onclick="shuffleDeck()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card Area -->
+      <div class="max-w-xl mx-auto">
+        <div id="flashcardContainer" onclick="flipCard()" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <!-- Front -->
+            <div class="backface-hidden absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md p-6 sm:p-8 flex flex-col items-center justify-between">
+              <div class="w-full flex items-center justify-between">
+                <span id="fcLessonBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">Lesson 1</span>
+                <span id="fcStatusBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">New</span>
+              </div>
+
+              <div class="text-center my-auto space-y-3">
+                <div id="fcFrontChar" class="font-zh text-6xl sm:text-7xl font-bold text-slate-900 dark:text-white tracking-wide">我</div>
+                <div id="fcFrontPinyin" class="text-xl font-medium text-indigo-600 dark:text-indigo-400">wǒ</div>
+              </div>
+
+              <div class="w-full flex items-center justify-between pt-2">
+                <span class="text-xs text-slate-400">Tap card or press Space to flip</span>
+                <button onclick="event.stopPropagation(); speakCurrentCard();" class="p-3 rounded-full bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-400 transition-colors" title="Listen (zh-CN)">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigo-50/40 dark:bg-slate-900 rounded-3xl border-2 border-indigo-200 dark:border-indigo-900 shadow-md p-6 sm:p-8 flex flex-col items-center justify-between">
+              <div class="w-full flex items-center justify-between">
+                <span id="fcBackLesson" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Lesson 1</span>
+                <button onclick="event.stopPropagation(); speakCurrentCard();" class="p-2 rounded-full bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm hover:bg-indigo-50 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                </button>
+              </div>
+
+              <div class="text-center space-y-2 my-auto w-full">
+                <div id="fcBackChar" class="font-zh text-4xl font-bold text-slate-900 dark:text-white">我</div>
+                <div id="fcBackPinyin" class="text-lg font-medium text-indigo-600 dark:text-indigo-400">wǒ</div>
+                <div id="fcBackEnglish" class="text-xl font-semibold text-slate-800 dark:text-slate-100 pt-1">I, me</div>
+
+                <div class="mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 w-full text-center">
+                  <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1">Example Sentence</p>
+                  <p id="fcExampleZh" class="font-zh text-base font-medium text-slate-800 dark:text-slate-200"></p>
+                  <p id="fcExampleEn" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                </div>
+              </div>
+
+              <div class="text-xs text-slate-400">Tap to flip back</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating & Navigation Controls -->
+        <div class="mt-6 space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="rateCard('review')" class="py-3 px-4 rounded-2xl font-semibold text-sm bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 dark:text-rose-300 border border-rose-200 dark:border-rose-900 transition-colors">
+              Needs Review
+            </button>
+            <button onclick="rateCard('good')" class="py-3 px-4 rounded-2xl font-semibold text-sm bg-amber-50 hover:bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 dark:text-amber-300 border border-amber-200 dark:border-amber-900 transition-colors">
+              Good
+            </button>
+            <button onclick="rateCard('easy')" class="py-3 px-4 rounded-2xl font-semibold text-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 transition-colors">
+              Easy
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-4">
+            <button onclick="prevCard()" class="flex-1 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              Previous
+            </button>
+            <button onclick="flipCard()" class="py-2.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              Flip
+            </button>
+            <button onclick="nextCard()" class="flex-1 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors flex items-center justify-center gap-2">
+              Next
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="text-center text-xs text-slate-400">Keyboard shortcuts: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">Space</kbd> Flip &bull; <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">→</kbd> Navigate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Reading Practice -->
+    <section id="view-reading" class="tab-view hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-sm font-medium text-slate-600 dark:text-slate-300" for="readingDaySelect">Study Day:</label>
+          <select id="readingDaySelect" onchange="renderReading(Number(this.value))" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none">
+            <input type="checkbox" id="rdPinyinToggle" checked onchange="renderReading()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+            <span class="text-slate-600 dark:text-slate-300">Pinyin</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none">
+            <input type="checkbox" id="rdEnglishToggle" checked onchange="renderReading()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+            <span class="text-slate-600 dark:text-slate-300">English</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="readingContent" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 4: Vocabulary Browser -->
+    <section id="view-vocab" class="tab-view hidden space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <input id="vocabSearch" type="text" oninput="renderVocabTable()" placeholder="Search character, pinyin, or English..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <select id="vocabLessonFilter" onchange="renderVocabTable()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Lessons (1–28)</option>
+        </select>
+        <select id="vocabStatusFilter" onchange="renderVocabTable()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Statuses</option>
+          <option value="easy">Mastered (Easy)</option>
+          <option value="good">Good</option>
+          <option value="review">Needs Review</option>
+          <option value="new">New</option>
+        </select>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="px-4 py-3 font-semibold">Lesson</th>
+                <th class="px-4 py-3 font-semibold">Simplified</th>
+                <th class="px-4 py-3 font-semibold">Traditional</th>
+                <th class="px-4 py-3 font-semibold">Pinyin</th>
+                <th class="px-4 py-3 font-semibold">English</th>
+                <th class="px-4 py-3 font-semibold">Status</th>
+                <th class="px-4 py-3 font-semibold text-right">Audio</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+    All progress and mastery ratings are automatically saved in your browser's localStorage.
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Saved!
+  </div>
+
+  <script>
+    // Embedded Immersive Chinese Vocabulary Dataset (Lessons 1–28)
+    const RAW_VOCAB = [
+      { lesson: 1, pinyin: "wǒ", simp: "我", trad: "我", eng: "I, me" },
+      { lesson: 1, pinyin: "péngyou", simp: "朋友", trad: "朋友", eng: "friend" },
+      { lesson: 1, pinyin: "de", simp: "的", trad: "的", eng: "possessive particle" },
+      { lesson: 1, pinyin: "nǐ", simp: "你", trad: "你", eng: "you" },
+      { lesson: 1, pinyin: "shì", simp: "是", trad: "是", eng: "is, am, are" },
+      { lesson: 1, pinyin: "zhè", simp: "这", trad: "這", eng: "this" },
+      { lesson: 1, pinyin: "bù", simp: "不", trad: "不", eng: "no, not" },
+      { lesson: 1, pinyin: "nà", simp: "那", trad: "那", eng: "that" },
+      { lesson: 2, pinyin: "ma", simp: "吗", trad: "嗎", eng: "question particle" },
+      { lesson: 2, pinyin: "men", simp: "们", trad: "們", eng: "plural marker for personal pronouns" },
+      { lesson: 2, pinyin: "zhège", simp: "这个", trad: "這個", eng: "this one, this" },
+      { lesson: 2, pinyin: "nàge", simp: "那个", trad: "那個", eng: "that one, that" },
+      { lesson: 2, pinyin: "bēizi", simp: "杯子", trad: "杯子", eng: "cup, glass" },
+      { lesson: 2, pinyin: "shéi", simp: "谁", trad: "誰", eng: "who" },
+      { lesson: 2, pinyin: "tā", simp: "他", trad: "他", eng: "he, him" },
+      { lesson: 2, pinyin: "tā", simp: "她", trad: "她", eng: "she, her" },
+      { lesson: 2, pinyin: "tā", simp: "它", trad: "它", eng: "it" },
+      { lesson: 3, pinyin: "yǒu", simp: "有", trad: "有", eng: "have" },
+      { lesson: 3, pinyin: "shǒujī", simp: "手机", trad: "手機", eng: "mobile phone, cellphone" },
+      { lesson: 3, pinyin: "méiyǒu", simp: "没有", trad: "沒有", eng: "don't have, haven't" },
+      { lesson: 3, pinyin: "píngguǒ", simp: "苹果", trad: "蘋果", eng: "apple" },
+      { lesson: 3, pinyin: "yī", simp: "一", trad: "一", eng: "one" },
+      { lesson: 3, pinyin: "gè", simp: "个", trad: "個", eng: "default measure word" },
+      { lesson: 3, pinyin: "liǎng", simp: "两", trad: "兩", eng: "two (of something)" },
+      { lesson: 3, pinyin: "méi", simp: "没", trad: "沒", eng: "don't have, haven't" },
+      { lesson: 4, pinyin: "sān", simp: "三", trad: "三", eng: "three" },
+      { lesson: 4, pinyin: "zài", simp: "在", trad: "在", eng: "at, located at; present" },
+      { lesson: 4, pinyin: "Běijīng", simp: "北京", trad: "北京", eng: "Beijing" },
+      { lesson: 4, pinyin: "Shànghǎi", simp: "上海", trad: "上海", eng: "Shanghai" },
+      { lesson: 4, pinyin: "Zhōngguó", simp: "中国", trad: "中國", eng: "China" },
+      { lesson: 4, pinyin: "rén", simp: "人", trad: "人", eng: "person, people, human" },
+      { lesson: 4, pinyin: "Zhōngguórén", simp: "中国人", trad: "中國人", eng: "Chinese person, Chinese" },
+      { lesson: 5, pinyin: "dōu", simp: "都", trad: "都", eng: "all, both, each and every" },
+      { lesson: 5, pinyin: "nǎr", simp: "哪儿", trad: "哪兒", eng: "where" },
+      { lesson: 5, pinyin: "nǎlǐ", simp: "哪里", trad: "哪裡", eng: "where" },
+      { lesson: 5, pinyin: "jiā", simp: "家", trad: "家", eng: "home, house; family" },
+      { lesson: 5, pinyin: "jiārén", simp: "家人", trad: "家人", eng: "family, family members" },
+      { lesson: 6, pinyin: "zhèr", simp: "这儿", trad: "這兒", eng: "here" },
+      { lesson: 6, pinyin: "zhèlǐ", simp: "这里", trad: "這裡", eng: "here" },
+      { lesson: 6, pinyin: "nàr", simp: "那儿", trad: "那兒", eng: "there (that place)" },
+      { lesson: 6, pinyin: "nàlǐ", simp: "那里", trad: "那裡", eng: "there (that place)" },
+      { lesson: 6, pinyin: "bàba", simp: "爸爸", trad: "爸爸", eng: "dad, father" },
+      { lesson: 6, pinyin: "māma", simp: "妈妈", trad: "媽媽", eng: "mother, mum, mom" },
+      { lesson: 7, pinyin: "shénme", simp: "什么", trad: "什麼", eng: "what" },
+      { lesson: 7, pinyin: "míngzi", simp: "名字", trad: "名字", eng: "name" },
+      { lesson: 7, pinyin: "jiào", simp: "叫", trad: "叫", eng: "call, to be called" },
+      { lesson: 7, pinyin: "nǐhǎo", simp: "你好", trad: "你好", eng: "hello" },
+      { lesson: 7, pinyin: "xǐhuān", simp: "喜欢", trad: "喜歡", eng: "like" },
+      { lesson: 7, pinyin: "bàba māma", simp: "爸爸妈妈", trad: "爸爸媽媽", eng: "parents, mum and dad" },
+      { lesson: 8, pinyin: "nǎge", simp: "哪个", trad: "哪個", eng: "which, which one" },
+      { lesson: 8, pinyin: "Lúndūn", simp: "伦敦", trad: "倫敦", eng: "London" },
+      { lesson: 8, pinyin: "Yīngguó", simp: "英国", trad: "英國", eng: "United Kingdom, Britain" },
+      { lesson: 8, pinyin: "shuō", simp: "说", trad: "說", eng: "say, speak, talk" },
+      { lesson: 8, pinyin: "nà", simp: "那", trad: "那", eng: "then (referencing something said before)" },
+      { lesson: 8, pinyin: "nǎ", simp: "哪", trad: "哪", eng: "which" },
+      { lesson: 9, pinyin: "Yīngyǔ", simp: "英语", trad: "英語", eng: "English language" },
+      { lesson: 9, pinyin: "Hànyǔ", simp: "汉语", trad: "漢語", eng: "Chinese language" },
+      { lesson: 9, pinyin: "huì", simp: "会", trad: "會", eng: "be able to" },
+      { lesson: 9, pinyin: "zài", simp: "在", trad: "在", eng: "indicates an action is in progress" },
+      { lesson: 10, pinyin: "Měiguó", simp: "美国", trad: "美國", eng: "United States of America" },
+      { lesson: 10, pinyin: "yě", simp: "也", trad: "也", eng: "also" },
+      { lesson: 10, pinyin: "hé", simp: "和", trad: "和", eng: "and, with" },
+      { lesson: 10, pinyin: "xuéxí", simp: "学习", trad: "學習", eng: "study, learn" },
+      { lesson: 10, pinyin: "Fǎguó", simp: "法国", trad: "法國", eng: "France" },
+      { lesson: 10, pinyin: "Fǎyǔ", simp: "法语", trad: "法語", eng: "French language" },
+      { lesson: 10, pinyin: "yǔyán", simp: "语言", trad: "語言", eng: "language" },
+      { lesson: 10, pinyin: "xué", simp: "学", trad: "學", eng: "study, learn" },
+      { lesson: 11, pinyin: "dànshì", simp: "但是", trad: "但是", eng: "but, however" },
+      { lesson: 11, pinyin: "dàn", simp: "但", trad: "但", eng: "but, however" },
+      { lesson: 11, pinyin: "yào", simp: "要", trad: "要", eng: "want, need, will" },
+      { lesson: 12, pinyin: "qù", simp: "去", trad: "去", eng: "go" },
+      { lesson: 12, pinyin: "bú yào", simp: "不要", trad: "不要", eng: "don't (an order or instruction)" },
+      { lesson: 12, pinyin: "háishi", simp: "还是", trad: "還是", eng: "or (direct choice)" },
+      { lesson: 13, pinyin: "chī", simp: "吃", trad: "吃", eng: "eat" },
+      { lesson: 13, pinyin: "qiǎokèlì", simp: "巧克力", trad: "巧克力", eng: "chocolate" },
+      { lesson: 13, pinyin: "hǎo", simp: "好", trad: "好", eng: "good, well" },
+      { lesson: 13, pinyin: "bù hǎo", simp: "不好", trad: "不好", eng: "bad, not good" },
+      { lesson: 13, pinyin: "hǎochī", simp: "好吃", trad: "好吃", eng: "tasty, tastes good" },
+      { lesson: 13, pinyin: "hǎorén", simp: "好人", trad: "好人", eng: "good person" },
+      { lesson: 13, pinyin: "juéde", simp: "觉得", trad: "覺得", eng: "think" },
+      { lesson: 14, pinyin: "ne", simp: "呢", trad: "呢", eng: "reciprocates a question (and you?)" },
+      { lesson: 14, pinyin: "hěn", simp: "很", trad: "很", eng: "very" },
+      { lesson: 14, pinyin: "gāo", simp: "高", trad: "高", eng: "tall, high" },
+      { lesson: 15, pinyin: "hái", simp: "还", trad: "還", eng: "still, yet" },
+      { lesson: 15, pinyin: "guò", simp: "过", trad: "過", eng: "particle showing an action has already taken place" },
+      { lesson: 15, pinyin: "xiànzài", simp: "现在", trad: "現在", eng: "now, currently" },
+      { lesson: 15, pinyin: "háishi", simp: "还是", trad: "還是", eng: "still, yet" },
+      { lesson: 16, pinyin: "jīntiān", simp: "今天", trad: "今天", eng: "today, nowadays" },
+      { lesson: 16, pinyin: "míngtiān", simp: "明天", trad: "明天", eng: "tomorrow" },
+      { lesson: 16, pinyin: "zǒu", simp: "走", trad: "走", eng: "leave, go" },
+      { lesson: 16, pinyin: "shíhou", simp: "时候", trad: "時候", eng: "time (an instance of time)" },
+      { lesson: 16, pinyin: "lái", simp: "来", trad: "來", eng: "come" },
+      { lesson: 17, pinyin: "de shíhou", simp: "的时候", trad: "的時候", eng: "while, during, when" },
+      { lesson: 17, pinyin: "dào", simp: "到", trad: "到", eng: "arrive, arrive at, to" },
+      { lesson: 17, pinyin: "jǐ diǎn", simp: "几点", trad: "幾點", eng: "what time" },
+      { lesson: 17, pinyin: "jǐ", simp: "几", trad: "幾", eng: "how many (1-10), a few" },
+      { lesson: 17, pinyin: "diǎn", simp: "点", trad: "點", eng: "o'clock" },
+      { lesson: 18, pinyin: "zuótiān", simp: "昨天", trad: "昨天", eng: "yesterday" },
+      { lesson: 18, pinyin: "le", simp: "了", trad: "了", eng: "particle showing change of state or completion" },
+      { lesson: 18, pinyin: "chīfàn", simp: "吃饭", trad: "吃飯", eng: "eat a meal" },
+      { lesson: 18, pinyin: "sì", simp: "四", trad: "四", eng: "four" },
+      { lesson: 19, pinyin: "zuò", simp: "做", trad: "做", eng: "do, make" },
+      { lesson: 19, pinyin: "zuòfàn", simp: "做饭", trad: "做飯", eng: "cook, prepare food" },
+      { lesson: 19, pinyin: "gōngzuò", simp: "工作", trad: "工作", eng: "work; job" },
+      { lesson: 19, pinyin: "lǎoshī", simp: "老师", trad: "老師", eng: "teacher" },
+      { lesson: 19, pinyin: "jiāo", simp: "教", trad: "教", eng: "teach" },
+      { lesson: 19, pinyin: "fàn", simp: "饭", trad: "飯", eng: "food; cooked rice" },
+      { lesson: 20, pinyin: "duō", simp: "多", trad: "多", eng: "many, much" },
+      { lesson: 20, pinyin: "nán", simp: "难", trad: "難", eng: "difficult, hard" },
+      { lesson: 20, pinyin: "tài", simp: "太", trad: "太", eng: "too" },
+      { lesson: 20, pinyin: "xuéshēng", simp: "学生", trad: "學生", eng: "student" },
+      { lesson: 20, pinyin: "Zhōngwén", simp: "中文", trad: "中文", eng: "Chinese language" },
+      { lesson: 20, pinyin: "nánchī", simp: "难吃", trad: "難吃", eng: "bad tasting" },
+      { lesson: 21, pinyin: "huì", simp: "会", trad: "會", eng: "will" },
+      { lesson: 21, pinyin: "zhǐ", simp: "只", trad: "只", eng: "only" },
+      { lesson: 21, pinyin: "shǎo", simp: "少", trad: "少", eng: "few, small amount; rarely" },
+      { lesson: 21, pinyin: "duōshao", simp: "多少", trad: "多少", eng: "how many" },
+      { lesson: 21, pinyin: "dà", simp: "大", trad: "大", eng: "big, large" },
+      { lesson: 21, pinyin: "xiǎo", simp: "小", trad: "小", eng: "small" },
+      { lesson: 22, pinyin: "zěnme", simp: "怎么", trad: "怎麼", eng: "how, how come" },
+      { lesson: 22, pinyin: "yǒu shíhou", simp: "有时候", trad: "有時候", eng: "sometimes" },
+      { lesson: 22, pinyin: "cái", simp: "才", trad: "才", eng: "only, not until" },
+      { lesson: 22, pinyin: "nàme", simp: "那么", trad: "那麼", eng: "so" },
+      { lesson: 22, pinyin: "zhème", simp: "这么", trad: "這麼", eng: "so" },
+      { lesson: 23, pinyin: "duō dà", simp: "多大", trad: "多大", eng: "how old (asking age)" },
+      { lesson: 23, pinyin: "shí", simp: "十", trad: "十", eng: "ten" },
+      { lesson: 23, pinyin: "suì", simp: "岁", trad: "歲", eng: "years old, years" },
+      { lesson: 23, pinyin: "èr", simp: "二", trad: "二", eng: "two" },
+      { lesson: 24, pinyin: "kàn", simp: "看", trad: "看", eng: "look, see, watch" },
+      { lesson: 24, pinyin: "diànyǐng", simp: "电影", trad: "電影", eng: "film, movie" },
+      { lesson: 24, pinyin: "shū", simp: "书", trad: "書", eng: "book" },
+      { lesson: 24, pinyin: "kànshū", simp: "看书", trad: "看書", eng: "read (books); study" },
+      { lesson: 24, pinyin: "běn", simp: "本", trad: "本", eng: "measure word for books" },
+      { lesson: 25, pinyin: "xiǎng", simp: "想", trad: "想", eng: "want" },
+      { lesson: 25, pinyin: "kè", simp: "课", trad: "課", eng: "class" },
+      { lesson: 25, pinyin: "shàngkè", simp: "上课", trad: "上課", eng: "attend class, have class" },
+      { lesson: 25, pinyin: "wán", simp: "完", trad: "完", eng: "finish, complete" },
+      { lesson: 26, pinyin: "zhīdào", simp: "知道", trad: "知道", eng: "know" },
+      { lesson: 26, pinyin: "dàxué", simp: "大学", trad: "大學", eng: "university" },
+      { lesson: 26, pinyin: "dàxuéshēng", simp: "大学生", trad: "大學生", eng: "university student" },
+      { lesson: 26, pinyin: "xiǎoxué", simp: "小学", trad: "小學", eng: "primary school, elementary school" },
+      { lesson: 26, pinyin: "xiǎoxuéshēng", simp: "小学生", trad: "小學生", eng: "primary school student" },
+      { lesson: 26, pinyin: "yǐhòu", simp: "以后", trad: "以後", eng: "after, later" },
+      { lesson: 27, pinyin: "yīnwèi", simp: "因为", trad: "因為", eng: "because" },
+      { lesson: 27, pinyin: "wèishénme", simp: "为什么", trad: "為什麼", eng: "why" },
+      { lesson: 27, pinyin: "chē", simp: "车", trad: "車", eng: "car, vehicle" },
+      { lesson: 27, pinyin: "kāichē", simp: "开车", trad: "開車", eng: "drive (a car)" },
+      { lesson: 27, pinyin: "néng", simp: "能", trad: "能", eng: "can, be able to" },
+      { lesson: 27, pinyin: "yǐqián", simp: "以前", trad: "以前", eng: "before, previously" },
+      { lesson: 28, pinyin: "tīng", simp: "听", trad: "聽", eng: "listen" },
+      { lesson: 28, pinyin: "yīnyuè", simp: "音乐", trad: "音樂", eng: "music" },
+      { lesson: 28, pinyin: "hǎotīng", simp: "好听", trad: "好聽", eng: "good to listen to, sounds nice" },
+      { lesson: 28, pinyin: "shuōhuà", simp: "说话", trad: "說話", eng: "speak, talk" }
+    ];
+
+    const VOCAB = RAW_VOCAB.map((item, idx) => ({ ...item, id: idx }));
+
+    // Reading dialogues strictly built from the vocabulary list
+    const LESSON_READING = {
+      1: [
+        { simp: "这是我的朋友。", trad: "這是我的朋友。", pinyin: "Zhè shì wǒ de péngyou.", eng: "This is my friend." },
+        { simp: "那不是我的朋友。", trad: "那不是我的朋友。", pinyin: "Nà bù shì wǒ de péngyou.", eng: "That is not my friend." },
+        { simp: "你是我的朋友。", trad: "你是我的朋友。", pinyin: "Nǐ shì wǒ de péngyou.", eng: "You are my friend." }
+      ],
+      2: [
+        { simp: "他是谁？", trad: "他是誰？", pinyin: "Tā shì shéi?", eng: "Who is he?" },
+        { simp: "这个杯子是她的吗？", trad: "這個杯子是她的嗎？", pinyin: "Zhège bēizi shì tā de ma?", eng: "Is this cup hers?" },
+        { simp: "他们不是我的朋友。", trad: "他們不是我的朋友。", pinyin: "Tāmen bù shì wǒ de péngyou.", eng: "They are not my friends." }
+      ],
+      3: [
+        { simp: "我有一个手机。", trad: "我有一個手機。", pinyin: "Wǒ yǒu yī gè shǒujī.", eng: "I have a mobile phone." },
+        { simp: "她没有两个苹果。", trad: "她沒有兩個蘋果。", pinyin: "Tā méiyǒu liǎng gè píngguǒ.", eng: "She doesn't have two apples." },
+        { simp: "你有杯子吗？我没有。", trad: "你有杯子嗎？我沒有。", pinyin: "Nǐ yǒu bēizi ma? Wǒ méiyǒu.", eng: "Do you have a cup? I don't." }
+      ],
+      4: [
+        { simp: "我在中国北京。", trad: "我在中國北京。", pinyin: "Wǒ zài Zhōngguó Běijīng.", eng: "I am in Beijing, China." },
+        { simp: "他们是上海人吗？", trad: "他們是上海人嗎？", pinyin: "Tāmen shì Shànghǎi rén ma?", eng: "Are they from Shanghai?" },
+        { simp: "我有三个中国人朋友。", trad: "我有三個中國人朋友。", pinyin: "Wǒ yǒu sān gè Zhōngguórén péngyou.", eng: "I have three Chinese friends." }
+      ],
+      5: [
+        { simp: "你的家在哪里？", trad: "你的家在哪裡？", pinyin: "Nǐ de jiā zài nǎlǐ?", eng: "Where is your home?" },
+        { simp: "我的家人都在北京。", trad: "我的家人都在北京。", pinyin: "Wǒ de jiārén dōu zài Běijīng.", eng: "My family members are all in Beijing." },
+        { simp: "他们在哪儿？", trad: "他們在哪兒？", pinyin: "Tāmen zài nǎr?", eng: "Where are they?" }
+      ],
+      6: [
+        { simp: "爸爸和妈妈都在这儿。", trad: "爸爸和媽媽都在這兒。", pinyin: "Bàba hé māma dōu zài zhèr.", eng: "Dad and Mom are both here." },
+        { simp: "他的家人不在这里。", trad: "他的家人不在這裡。", pinyin: "Tā de jiārén bù zài zhèlǐ.", eng: "His family is not here." },
+        { simp: "那儿有我的杯子。", trad: "那兒有我的杯子。", pinyin: "Nàr yǒu wǒ de bēizi.", eng: "My cup is over there." }
+      ],
+      7: [
+        { simp: "你好！你叫什么名字？", trad: "你好！你叫什麼名字？", pinyin: "Nǐhǎo! Nǐ jiào shénme míngzi?", eng: "Hello! What is your name?" },
+        { simp: "我喜欢我的爸爸妈妈。", trad: "我喜歡我的爸爸媽媽。", pinyin: "Wǒ xǐhuān wǒ de bàba māma.", eng: "I like my parents." },
+        { simp: "她喜欢这个苹果。", trad: "她喜歡這個蘋果。", pinyin: "Tā xǐhuān zhège píngguǒ.", eng: "She likes this apple." }
+      ],
+      8: [
+        { simp: "你是哪国人？", trad: "你是哪國人？", pinyin: "Nǐ shì nǎ guó rén?", eng: "Which country are you from?" },
+        { simp: "我的朋友在英国伦敦。", trad: "我的朋友在英國倫敦。", pinyin: "Wǒ de péngyou zài Yīngguó Lúndūn.", eng: "My friend is in London, UK." },
+        { simp: "她说的是什么？", trad: "她說的是什麼？", pinyin: "Tā shuō de shì shénme?", eng: "What is she saying?" }
+      ],
+      9: [
+        { simp: "我会说汉语和英语。", trad: "我會說漢語和英語。", pinyin: "Wǒ huì shuō Hànyǔ hé Yīngyǔ.", eng: "I can speak Chinese and English." },
+        { simp: "你在说什么？", trad: "你在說什麼？", pinyin: "Nǐ zài shuō shénme?", eng: "What are you saying?" },
+        { simp: "他不会说汉语。", trad: "他不會說漢語。", pinyin: "Tā bù huì shuō Hànyǔ.", eng: "He cannot speak Chinese." }
+      ],
+      10: [
+        { simp: "我在学习法语和汉语。", trad: "我在學習法語和漢語。", pinyin: "Wǒ zài xuéxí Fǎyǔ hé Hànyǔ.", eng: "I am studying French and Chinese." },
+        { simp: "美国人和法国人都喜欢这个语言。", trad: "美國人和法國人都喜歡這個語言。", pinyin: "Měiguórén hé Fǎguórén dōu xǐhuān zhège yǔyán.", eng: "Both Americans and French people like this language." },
+        { simp: "她也在学英语。", trad: "她也在學英語。", pinyin: "Tā yě zài xué Yīngyǔ.", eng: "She is also learning English." }
+      ],
+      11: [
+        { simp: "我喜欢上海，但是我的家在北京。", trad: "我喜歡上海，但是我的家在北京。", pinyin: "Wǒ xǐhuān Shànghǎi, dànshì wǒ de jiā zài Běijīng.", eng: "I like Shanghai, but my home is in Beijing." },
+        { simp: "我要这个手机，但不要那个。", trad: "我要這個手機，但不要那個。", pinyin: "Wǒ yào zhège shǒujī, dàn bù yào nàge.", eng: "I want this phone, but not that one." }
+      ],
+      12: [
+        { simp: "你要去北京还是上海？", trad: "你要去北京還是上海？", pinyin: "Nǐ yào qù Běijīng háishi Shànghǎi?", eng: "Do you want to go to Beijing or Shanghai?" },
+        { simp: "不要去那儿！", trad: "不要去那兒！", pinyin: "Bú yào qù nàr!", eng: "Don't go there!" }
+      ],
+      13: [
+        { simp: "我觉得巧克力很好吃。", trad: "我覺得巧克力很好吃。", pinyin: "Wǒ juéde qiǎokèlì hěn hǎochī.", eng: "I think chocolate is very tasty." },
+        { simp: "他是一个好人。", trad: "他是一個好人。", pinyin: "Tā shì yī gè hǎorén.", eng: "He is a good person." },
+        { simp: "这个苹果不好吃。", trad: "這個蘋果不好吃。", pinyin: "Zhège píngguǒ bù hǎochī.", eng: "This apple does not taste good." }
+      ],
+      14: [
+        { simp: "我很高，你呢？", trad: "我很高，你呢？", pinyin: "Wǒ hěn gāo, nǐ ne?", eng: "I am very tall, and you?" },
+        { simp: "她的爸爸妈妈也很高。", trad: "她的爸爸媽媽也很高。", pinyin: "Tā de bàba māma yě hěn gāo.", eng: "Her parents are also very tall." }
+      ],
+      15: [
+        { simp: "我现在还在北京。", trad: "我現在還在北京。", pinyin: "Wǒ xiànzài hái zài Běijīng.", eng: "I am still in Beijing now." },
+        { simp: "我去过中国和英国。", trad: "我去過中國和英國。", pinyin: "Wǒ qù guò Zhōngguó hé Yīngguó.", eng: "I have been to China and the UK." }
+      ],
+      16: [
+        { simp: "今天我要走，明天他来。", trad: "今天我要走，明天他來。", pinyin: "Jīntiān wǒ yào zǒu, míngtiān tā lái.", eng: "Today I need to leave, tomorrow he is coming." },
+        { simp: "你什么时候去上海？", trad: "你什麼時候去上海？", pinyin: "Nǐ shénme shíhou qù Shànghǎi?", eng: "When are you going to Shanghai?" }
+      ],
+      17: [
+        { simp: "现在几点了？", trad: "現在幾點了？", pinyin: "Xiànzài jǐ diǎn le?", eng: "What time is it now?" },
+        { simp: "你几点到北京？", trad: "你幾點到北京？", pinyin: "Nǐ jǐ diǎn dào Běijīng?", eng: "What time do you arrive in Beijing?" }
+      ],
+      18: [
+        { simp: "昨天我吃了四个苹果。", trad: "昨天我吃了四個蘋果。", pinyin: "Zuótiān wǒ chī le sì gè píngguǒ.", eng: "Yesterday I ate four apples." },
+        { simp: "你吃饭了吗？", trad: "你吃飯了嗎？", pinyin: "Nǐ chīfàn le ma?", eng: "Have you eaten?" }
+      ],
+      19: [
+        { simp: "我的老师教汉语。", trad: "我的老師教漢語。", pinyin: "Wǒ de lǎoshī jiāo Hànyǔ.", eng: "My teacher teaches Chinese." },
+        { simp: "爸爸在做饭，妈妈在工作。", trad: "爸爸在做飯，媽媽在工作。", pinyin: "Bàba zài zuòfàn, māma zài gōngzuò.", eng: "Dad is cooking, Mom is working." }
+      ],
+      20: [
+        { simp: "我觉得中文太难了。", trad: "我覺得中文太難了。", pinyin: "Wǒ juéde Zhōngwén tài nán le.", eng: "I think Chinese is too difficult." },
+        { simp: "这个学生很喜欢学习。", trad: "這個學生很喜歡學習。", pinyin: "Zhège xuéshēng hěn xǐhuān xuéxí.", eng: "This student likes studying very much." }
+      ],
+      21: [
+        { simp: "你们有多少个学生？", trad: "你們有多少個學生？", pinyin: "Nǐmen yǒu duōshao gè xuéshēng?", eng: "How many students do you have?" },
+        { simp: "我只有一个大杯子和一个小杯子。", trad: "我只有一個大杯子和一個小杯子。", pinyin: "Wǒ zhǐ yǒu yī gè dà bēizi hé yī gè xiǎo bēizi.", eng: "I only have one big cup and one small cup." }
+      ],
+      22: [
+        { simp: "你今天怎么这么高？", trad: "你今天怎麼這麼高？", pinyin: "Nǐ jīntiān zěnme zhème gāo?", eng: "How come you seem so tall today?" },
+        { simp: "我有时候十点才吃饭。", trad: "我有時候十點才吃飯。", pinyin: "Wǒ yǒu shíhou shí diǎn cái chīfàn.", eng: "Sometimes I don't eat until 10 o'clock." }
+      ],
+      23: [
+        { simp: "你多大了？我二十岁。", trad: "你多大了？我二十歲。", pinyin: "Nǐ duō dà le? Wǒ èrshí suì.", eng: "How old are you? I am 20 years old." },
+        { simp: "他十岁了。", trad: "他十歲了。", pinyin: "Tā shí suì le.", eng: "He is 10 years old." }
+      ],
+      24: [
+        { simp: "我喜欢看电影和看书。", trad: "我喜歡看電影和看書。", pinyin: "Wǒ xǐhuān kàn diànyǐng hé kànshū.", eng: "I like watching movies and reading books." },
+        { simp: "她有三本中文书。", trad: "她有三本中文書。", pinyin: "Tā yǒu sān běn Zhōngwén shū.", eng: "She has three Chinese books." }
+      ],
+      25: [
+        { simp: "我想去上课。", trad: "我想去上課。", pinyin: "Wǒ xiǎng qù shàngkè.", eng: "I want to go to class." },
+        { simp: "今天上完课我去吃饭。", trad: "今天上完課我去吃飯。", pinyin: "Jīntiān shàng wán kè wǒ qù chīfàn.", eng: "After finishing class today I will go eat." }
+      ],
+      26: [
+        { simp: "我知道他是大学生。", trad: "我知道他是大學生。", pinyin: "Wǒ zhīdào tā shì dàxuéshēng.", eng: "I know he is a university student." },
+        { simp: "小学生以后会去大学吗？", trad: "小學生以後會去大學嗎？", pinyin: "Xiǎoxuéshēng yǐhòu huì qù dàxué ma?", eng: "Will the elementary school student go to university later?" }
+      ],
+      27: [
+        { simp: "你为什么不开车？", trad: "你為什麼不開車？", pinyin: "Nǐ wèishénme bù kāichē?", eng: "Why don't you drive?" },
+        { simp: "因为我以前没有车。", trad: "因為我以前沒有車。", pinyin: "Yīnwèi wǒ yǐqián méiyǒu chē.", eng: "Because I didn't have a car before." }
+      ],
+      28: [
+        { simp: "我喜欢听音乐，很好听。", trad: "我喜歡聽音樂，很好聽。", pinyin: "Wǒ xǐhuān tīng yīnyuè, hěn hǎotīng.", eng: "I like listening to music, it sounds nice." },
+        { simp: "上课的时候不要说话。", trad: "上課的時候不要說話。", pinyin: "Shàngkè de shíhou bù yào shuōhuà.", eng: "Don't talk during class." }
+      ]
+    };
+
+    // Build 60-Day Study Plan (Days 1-28: New Lessons, Days 29-60: SRS Review & Mastery Cycles)
+    const STUDY_PLAN = [];
+    for (let day = 1; day <= 60; day++) {
+      if (day <= 28) {
+        const words = VOCAB.filter(w => w.lesson === day);
+        STUDY_PLAN.push({
+          day,
+          type: 'new',
+          title: `Lesson ${day}`,
+          subtitle: `${words.length} new core words`,
+          lessons: [day],
+          wordIds: words.map(w => w.id)
+        });
+      } else {
+        // Spaced repetition review groups across Days 29–60
+        const cycle = (day - 29) % 14;
+        const startLesson = cycle * 2 + 1;
+        const endLesson = Math.min(28, startLesson + 1);
+        const lessons = startLesson === endLesson ? [startLesson] : [startLesson, endLesson];
+        const words = VOCAB.filter(w => lessons.includes(w.lesson));
+        const isGrandReview = day >= 57;
+        STUDY_PLAN.push({
+          day,
+          type: 'review',
+          title: isGrandReview ? `Grand Review ${day - 56}` : `SRS Review: L${startLesson}–L${endLesson}`,
+          subtitle: isGrandReview ? 'Mixed mastery & fluency check' : `Review ${words.length} words + reading`,
+          lessons: isGrandReview ? Array.from({ length: 7 }, (_, i) => (day - 57) * 7 + 1 + i) : lessons,
+          wordIds: isGrandReview
+            ? VOCAB.filter(w => w.lesson >= (day - 57) * 7 + 1 && w.lesson <= (day - 57) * 7 + 7).map(w => w.id)
+            : words.map(w => w.id)
+        });
+      }
+    }
+
+    // State Management (persisted in localStorage)
+    const STORAGE_KEY = 'immersive_chinese_60day_state_v1';
+    let state = {
+      completedDays: [],
+      mastery: {}, // { wordId: 'review' | 'good' | 'easy' }
+      script: 'simp', // 'simp' | 'trad'
+      darkMode: false
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {
+      console.warn('Could not load saved state:', e);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // Current UI session state
+    let currentDeckId = 'day-1';
+    let currentDeck = [];
+    let currentCardIndex = 0;
+    let isFlipped = false;
+
+    // Speech Synthesis Helper
+    function speakZh(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 1800);
+    }
+
+    // Theme & Script toggles
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      saveState();
+    }
+
+    function toggleScript() {
+      state.script = state.script === 'simp' ? 'trad' : 'simp';
+      document.getElementById('scriptToggleLabel').textContent = state.script === 'simp' ? '简' : '繁';
+      document.getElementById('scriptToggleText').textContent = state.script === 'simp' ? 'Simplified' : 'Traditional';
+      saveState();
+      renderFlashcard();
+      renderReading();
+      renderVocabTable();
+    }
+
+    // Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('border-indigo-600', active);
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('dark:text-indigo-400', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+      });
+    }
+
+    // Dashboard Stats
+    function updateStats() {
+      const completedCount = state.completedDays.length;
+      const masteredCount = Object.values(state.mastery).filter(v => v === 'easy').length;
+      const percent = Math.round((completedCount / 60) * 100);
+
+      // Calculate streak from Day 1 or highest consecutive run
+      const sorted = [...state.completedDays].sort((a, b) => a - b);
+      let maxStreak = 0, curr = 0;
+      for (let i = 0; i < sorted.length; i++) {
+        if (i === 0 || sorted[i] === sorted[i - 1] + 1) curr++;
+        else curr = 1;
+        if (curr > maxStreak) maxStreak = curr;
+      }
+
+      document.getElementById('statDays').textContent = completedCount;
+      document.getElementById('statMastered').textContent = masteredCount;
+      document.getElementById('statTotalWords').textContent = VOCAB.length;
+      document.getElementById('statStreak').textContent = maxStreak;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+    }
+
+    // 60-Day Plan Grid
+    function renderPlanGrid() {
+      const grid = document.getElementById('planGrid');
+      grid.innerHTML = STUDY_PLAN.map(item => {
+        const done = state.completedDays.includes(item.day);
+        const badgeClass = done
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+          : item.type === 'new'
+            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+            : 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300';
+        const cardBorder = done
+          ? 'border-emerald-300 dark:border-emerald-800'
+          : 'border-slate-200 dark:border-slate-800';
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border ${cardBorder} shadow-sm flex flex-col justify-between gap-3 transition-all hover:shadow-md">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Day ${item.day}</span>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">${item.title}</h3>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClass}">
+                ${done ? 'Done' : item.type === 'new' ? 'New' : 'Review'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${item.subtitle}</p>
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="openDayFlashcards(${item.day})" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 transition-colors">
+                Cards
+              </button>
+              <button onclick="openDayReading(${item.day})" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                Read
+              </button>
+              <button onclick="toggleDayComplete(${item.day})" class="p-1.5 rounded-lg border ${done ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 dark:border-slate-700 text-slate-400 hover:text-emerald-600'} transition-colors" title="Mark Day ${item.day} complete">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDayComplete(day) {
+      const idx = state.completedDays.indexOf(day);
+      if (idx === -1) state.completedDays.push(day);
+      else state.completedDays.splice(idx, 1);
+      saveState();
+      updateStats();
+      renderPlanGrid();
+    }
+
+    function openDayFlashcards(day) {
+      document.getElementById('deckSelect').value = `day-${day}`;
+      changeDeck(`day-${day}`);
+      switchTab('flashcards');
+    }
+
+    function openDayReading(day) {
+      document.getElementById('readingDaySelect').value = day;
+      renderReading(day);
+      switchTab('reading');
+    }
+
+    // Flashcards Logic
+    function populateSelects() {
+      const deckSelect = document.getElementById('deckSelect');
+      const readingSelect = document.getElementById('readingDaySelect');
+      const vocabLessonFilter = document.getElementById('vocabLessonFilter');
+
+      let deckOpts = `<option value="all">Full Deck (${VOCAB.length} words)</option>`;
+      deckOpts += `<option value="review">Needs Review Only</option>`;
+      let readOpts = '';
+      STUDY_PLAN.forEach(p => {
+        deckOpts += `<option value="day-${p.day}">Day ${p.day}: ${p.title}</option>`;
+        readOpts += `<option value="${p.day}">Day ${p.day}: ${p.title}</option>`;
+      });
+      deckSelect.innerHTML = deckOpts;
+      deckSelect.value = 'day-1';
+      readingSelect.innerHTML = readOpts;
+
+      let lessonOpts = `<option value="all">All Lessons (1–28)</option>`;
+      for (let i = 1; i <= 28; i++) {
+        lessonOpts += `<option value="${i}">Lesson ${i}</option>`;
+      }
+      vocabLessonFilter.innerHTML = lessonOpts;
+    }
+
+    function changeDeck(deckId) {
+      currentDeckId = deckId;
+      if (deckId === 'all') {
+        currentDeck = [...VOCAB];
+      } else if (deckId === 'review') {
+        currentDeck = VOCAB.filter(w => state.mastery[w.id] === 'review');
+        if (currentDeck.length === 0) {
+          showToast('No words marked Needs Review! Showing Full Deck.');
+          currentDeck = [...VOCAB];
+        }
+      } else {
+        const day = Number(deckId.replace('day-', ''));
+        const plan = STUDY_PLAN.find(p => p.day === day);
+        currentDeck = plan ? VOCAB.filter(w => plan.wordIds.includes(w.id)) : [...VOCAB];
+      }
+      currentCardIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleDeck() {
+      for (let i = currentDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
+      }
+      currentCardIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+      showToast('Deck shuffled!');
+    }
+
+    function renderFlashcard() {
+      if (!currentDeck.length) return;
+      const word = currentDeck[currentCardIndex];
+      const showPinyin = document.getElementById('fcPinyinToggle').checked;
+      const charText = state.script === 'simp' ? word.simp : word.trad;
+
+      const container = document.getElementById('flashcardContainer');
+      container.classList.toggle('card-flipped', isFlipped);
+
+      document.getElementById('cardCounter').textContent = `${currentCardIndex + 1} / ${currentDeck.length}`;
+      document.getElementById('fcLessonBadge').textContent = `Lesson ${word.lesson}`;
+      document.getElementById('fcBackLesson').textContent = `Lesson ${word.lesson}`;
+      document.getElementById('fcFrontChar').textContent = charText;
+      document.getElementById('fcFrontPinyin').textContent = word.pinyin;
+      document.getElementById('fcFrontPinyin').style.visibility = showPinyin ? 'visible' : 'hidden';
+
+      document.getElementById('fcBackChar').textContent = charText;
+      document.getElementById('fcBackPinyin').textContent = word.pinyin;
+      document.getElementById('fcBackEnglish').textContent = word.eng;
+
+      // Status badge
+      const status = state.mastery[word.id] || 'new';
+      const badge = document.getElementById('fcStatusBadge');
+      const statusMap = {
+        new: ['New', 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'],
+        review: ['Needs Review', 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'],
+        good: ['Good', 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'],
+        easy: ['Easy', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300']
+      };
+      badge.textContent = statusMap[status][0];
+      badge.className = `text-xs font-medium px-2.5 py-1 rounded-full ${statusMap[status][1]}`;
+
+      // Example sentence from the same lesson
+      const lessonSents = LESSON_READING[word.lesson] || LESSON_READING[1];
+      const match = lessonSents.find(s => s.simp.includes(word.simp)) || lessonSents[0];
+      document.getElementById('fcExampleZh').textContent = state.script === 'simp' ? match.simp : match.trad;
+      document.getElementById('fcExampleEn').textContent = match.eng;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('flashcardContainer').classList.toggle('card-flipped', isFlipped);
+    }
+
+    function nextCard() {
+      isFlipped = false;
+      currentCardIndex = (currentCardIndex + 1) % currentDeck.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      isFlipped = false;
+      currentCardIndex = (currentCardIndex - 1 + currentDeck.length) % currentDeck.length;
+      renderFlashcard();
+    }
+
+    function speakCurrentCard() {
+      const word = currentDeck[currentCardIndex];
+      if (word) speakZh(word.simp);
+    }
+
+    function rateCard(rating) {
+      const word = currentDeck[currentCardIndex];
+      if (!word) return;
+      state.mastery[word.id] = rating;
+      saveState();
+      updateStats();
+      renderVocabTable();
+      nextCard();
+    }
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', e => {
+      const fcVisible = !document.getElementById('view-flashcards').classList.contains('hidden');
+      if (!fcVisible || ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // Reading Practice
+    function renderReading(dayOverride) {
+      const select = document.getElementById('readingDaySelect');
+      const day = dayOverride || Number(select.value) || 1;
+      const plan = STUDY_PLAN.find(p => p.day === day);
+      const showPinyin = document.getElementById('rdPinyinToggle').checked;
+      const showEnglish = document.getElementById('rdEnglishToggle').checked;
+
+      let sentences = [];
+      plan.lessons.forEach(l => {
+        if (LESSON_READING[l]) sentences = sentences.concat(LESSON_READING[l].map(s => ({ ...s, lesson: l })));
+      });
+
+      const container = document.getElementById('readingContent');
+      container.innerHTML = sentences.map((s, idx) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Lesson ${s.lesson} • Sentence ${idx + 1}</span>
+            <p class="font-zh text-2xl font-medium text-slate-900 dark:text-white leading-relaxed">${state.script === 'simp' ? s.simp : s.trad}</p>
+            ${showPinyin ? `<p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">${s.pinyin}</p>` : ''}
+            ${showEnglish ? `<p class="text-sm text-slate-600 dark:text-slate-300">${s.eng}</p>` : ''}
+          </div>
+          <button onclick="speakZh('${s.simp.replace(/'/g, "\\'")}')" class="shrink-0 p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-400 transition-colors" title="Listen">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Vocabulary Browser
+    function renderVocabTable() {
+      const q = document.getElementById('vocabSearch').value.trim().toLowerCase();
+      const lessonFilter = document.getElementById('vocabLessonFilter').value;
+      const statusFilter = document.getElementById('vocabStatusFilter').value;
+
+      const filtered = VOCAB.filter(w => {
+        const status = state.mastery[w.id] || 'new';
+        if (lessonFilter !== 'all' && w.lesson !== Number(lessonFilter)) return false;
+        if (statusFilter !== 'all' && status !== statusFilter) return false;
+        if (q && !(
+          w.simp.toLowerCase().includes(q) ||
+          w.trad.toLowerCase().includes(q) ||
+          w.pinyin.toLowerCase().includes(q) ||
+          w.eng.toLowerCase().includes(q)
+        )) return false;
+        return true;
+      });
+
+      const statusBadges = {
+        new: '<span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">New</span>',
+        review: '<span class="px-2 py-0.5 rounded-full text-xs bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Needs Review</span>',
+        good: '<span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Good</span>',
+        easy: '<span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Easy</span>'
+      };
+
+      const tbody = document.getElementById('vocabTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">No matching vocabulary found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(w => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+          <td class="px-4 py-3 font-medium text-slate-500">L${w.lesson}</td>
+          <td class="px-4 py-3 font-zh text-lg font-medium text-slate-900 dark:text-white">${w.simp}</td>
+          <td class="px-4 py-3 font-zh text-lg text-slate-600 dark:text-slate-300">${w.trad}</td>
+          <td class="px-4 py-3 text-indigo-600 dark:text-indigo-400 font-medium">${w.pinyin}</td>
+          <td class="px-4 py-3 text-slate-700 dark:text-slate-300">${w.eng}</td>
+          <td class="px-4 py-3">${statusBadges[state.mastery[w.id] || 'new']}</td>
+          <td class="px-4 py-3 text-right">
+            <button onclick="speakZh('${w.simp}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 dark:bg-slate-800 dark:hover:bg-indigo-900/50 text-slate-600 hover:text-indigo-600 dark:text-slate-300 transition-colors" title="Listen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Initialize App
+    function init() {
+      if (state.darkMode) document.documentElement.classList.add('dark');
+      document.getElementById('scriptToggleLabel').textContent = state.script === 'simp' ? '简' : '繁';
+      document.getElementById('scriptToggleText').textContent = state.script === 'simp' ? 'Simplified' : 'Traditional';
+
+      populateSelects();
+      updateStats();
+      renderPlanGrid();
+      changeDeck('day-1');
+      renderReading(1);
+      renderVocabTable();
+    }
+
+    init();
+  </script>
+</body>
+</html>
